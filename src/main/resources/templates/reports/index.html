@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reports')}"></head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar}"></div>
+        </div>
+        <div class="col-md-10">
+            <div th:replace="~{fragments/layout :: navbar}"></div>
+            <div class="main-content">
+
+                <h2 class="fw-bold mb-4" style="color: #5C3D2E;">
+                    <i class="bi bi-file-earmark-bar-graph me-2"></i>Reports
+                </h2>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                         style="width:50px; height:50px; background-color: #5C3D2E;">
+                                        <i class="bi bi-folder text-white fs-5"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-0">Project Status Report</h5>
+                                </div>
+                                <p class="text-muted">View all projects with their current status,
+                                    client information, start and end dates. Filter by keyword
+                                    or status.</p>
+                                <a th:href="@{/reports/projects}" class="btn btn-primary">
+                                    <i class="bi bi-arrow-right-circle me-2"></i>Generate Report
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                         style="width:50px; height:50px; background-color: #8B6347;">
+                                        <i class="bi bi-box text-white fs-5"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-0">Materials Cost Report</h5>
+                                </div>
+                                <p class="text-muted">View all materials with their costs, suppliers,
+                                    quantities, and associated rooms and projects. Filter by
+                                    material name.</p>
+                                <a th:href="@{/reports/materials}" class="btn btn-primary">
+                                    <i class="bi bi-arrow-right-circle me-2"></i>Generate Report
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                                         style="width:50px; height:50px; background-color: #5C3D2E;">
+                                        <i class="bi bi-calculator text-white fs-5"></i>
+                                    </div>
+                                    <h5 class="fw-bold mb-0">Project Cost Summary</h5>
+                                </div>
+                                <p class="text-muted">Select a project to view a full breakdown
+                                    of all rooms and materials with individual costs,
+                                    room subtotals, and a grand total for the entire project.</p>
+                                <a th:href="@{/reports/project-cost}" class="btn btn-primary">
+                                    <i class="bi bi-arrow-right-circle me-2"></i>Generate Report
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

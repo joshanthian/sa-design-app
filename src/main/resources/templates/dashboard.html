@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar}"></div>
+        </div>
+        <div class="col-md-10">
+            <div th:replace="~{fragments/layout :: navbar}"></div>
+            <div class="main-content">
+
+                <h2 class="mb-4 fw-bold" style="color: #5C3D2E;">
+                    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                </h2>
+
+                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show">
+                    <i class="bi bi-check-circle me-2"></i>
+                    <span th:text="${successMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-white"
+                             style="background: linear-gradient(135deg, #5C3D2E, #8B6347);">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title opacity-75">Total Clients</h6>
+                                        <h2 class="fw-bold" th:text="${totalClients}">0</h2>
+                                    </div>
+                                    <i class="bi bi-people" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                                </div>
+                                <a th:href="@{/clients}" class="text-white-50 text-decoration-none small">
+                                    View all clients →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white"
+                             style="background: linear-gradient(135deg, #8B6347, #C4B49A);">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title opacity-75">Total Projects</h6>
+                                        <h2 class="fw-bold" th:text="${totalProjects}">0</h2>
+                                    </div>
+                                    <i class="bi bi-folder" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                                </div>
+                                <a th:href="@{/projects}" class="text-white-50 text-decoration-none small">
+                                    View all projects →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white"
+                             style="background: linear-gradient(135deg, #7A5C45, #8B6347);">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title opacity-75">Total Rooms</h6>
+                                        <h2 class="fw-bold" th:text="${totalRooms}">0</h2>
+                                    </div>
+                                    <i class="bi bi-house" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                                </div>
+                                <a th:href="@{/rooms}" class="text-white-50 text-decoration-none small">
+                                    View all rooms →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-white"
+                             style="background: linear-gradient(135deg, #5C3D2E, #C4B49A);">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="card-title opacity-75">Total Materials</h6>
+                                        <h2 class="fw-bold" th:text="${totalMaterials}">0</h2>
+                                    </div>
+                                    <i class="bi bi-box" style="font-size: 2.5rem; opacity: 0.7;"></i>
+                                </div>
+                                <a th:href="@{/materials}" class="text-white-50 text-decoration-none small">
+                                    View all materials →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-white fw-semibold">
+                                <i class="bi bi-clock-history me-2"></i>Recent Projects
+                            </div>
+                            <div class="card-body">
+                                <div th:if="${recentProjects.empty}" class="text-muted text-center py-3">
+                                    No projects yet.
+                                </div>
+                                <ul class="list-group list-group-flush" th:unless="${recentProjects.empty}">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center"
+                                        th:each="project : ${recentProjects}">
+                                        <div>
+                                            <span th:text="${project.name}" class="fw-semibold"></span>
+                                            <small class="text-muted d-block"
+                                                   th:text="${project.client.firstName + ' ' + project.client.lastName}"></small>
+                                        </div>
+                                        <span class="badge rounded-pill"
+                                              th:text="${project.status}"
+                                              style="background-color: #5C3D2E;"></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header bg-white fw-semibold">
+                                <i class="bi bi-lightning me-2"></i>Quick Actions
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <a th:href="@{/clients/new}" class="btn btn-primary">
+                                        <i class="bi bi-person-plus me-2"></i>Add New Client
+                                    </a>
+                                    <a th:href="@{/projects/new}" class="btn btn-outline-secondary">
+                                        <i class="bi bi-folder-plus me-2"></i>Add New Project
+                                    </a>
+                                    <a th:href="@{/reports}" class="btn btn-outline-secondary">
+                                        <i class="bi bi-file-earmark-bar-graph me-2"></i>View Reports
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

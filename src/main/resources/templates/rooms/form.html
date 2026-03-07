@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Room Form')}"></head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar}"></div>
+        </div>
+        <div class="col-md-10">
+            <div th:replace="~{fragments/layout :: navbar}"></div>
+            <div class="main-content">
+
+                <div class="d-flex align-items-center mb-4">
+                    <a th:href="@{/rooms}" class="btn btn-outline-secondary me-3">
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+                    <h2 class="fw-bold mb-0" style="color: #5C3D2E;">
+                        <span th:if="${room.id == null}">
+                            <i class="bi bi-plus-circle me-2"></i>Add New Room
+                        </span>
+                        <span th:unless="${room.id == null}">
+                            <i class="bi bi-pencil me-2"></i>Edit Room
+                        </span>
+                    </h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-body p-4">
+                        <form th:action="@{/rooms/save}" th:object="${room}" method="post">
+                            <input type="hidden" th:field="*{id}">
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Room Name *</label>
+                                    <input type="text" class="form-control"
+                                           th:field="*{name}"
+                                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"
+                                           placeholder="Enter room name">
+                                    <div class="invalid-feedback"
+                                         th:if="${#fields.hasErrors('name')}"
+                                         th:errors="*{name}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Room Type</label>
+                                    <select class="form-select" th:field="*{type}">
+                                        <option value="">Select room type...</option>
+                                        <option value="Living Room">Living Room</option>
+                                        <option value="Bedroom">Bedroom</option>
+                                        <option value="Kitchen">Kitchen</option>
+                                        <option value="Bathroom">Bathroom</option>
+                                        <option value="Dining Room">Dining Room</option>
+                                        <option value="Office">Office</option>
+                                        <option value="Basement">Basement</option>
+                                        <option value="Garage">Garage</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Project *</label>
+                                    <select class="form-select" name="projectId">
+                                        <option value="">Select a project...</option>
+                                        <option th:each="project : ${projects}"
+                                                th:value="${project.id}"
+                                                th:text="${project.name}"
+                                                th:selected="${room.project != null and room.project.id == project.id}"></option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Description</label>
+                                    <textarea class="form-control" th:field="*{description}"
+                                              rows="3" placeholder="Enter room description"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle me-2"></i>Save Room
+                                </button>
+                                <a th:href="@{/rooms}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-x-circle me-2"></i>Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

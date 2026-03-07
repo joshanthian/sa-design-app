@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Material Form')}"></head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar}"></div>
+        </div>
+        <div class="col-md-10">
+            <div th:replace="~{fragments/layout :: navbar}"></div>
+            <div class="main-content">
+
+                <div class="d-flex align-items-center mb-4">
+                    <a th:href="@{/materials}" class="btn btn-outline-secondary me-3">
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+                    <h2 class="fw-bold mb-0" style="color: #5C3D2E;">
+                        <span th:if="${material.id == null}">
+                            <i class="bi bi-plus-circle me-2"></i>Add New Material
+                        </span>
+                        <span th:unless="${material.id == null}">
+                            <i class="bi bi-pencil me-2"></i>Edit Material
+                        </span>
+                    </h2>
+                </div>
+
+                <div class="card">
+                    <div class="card-body p-4">
+                        <form th:action="@{/materials/save}" th:object="${material}" method="post">
+                            <input type="hidden" th:field="*{id}">
+
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Material Name *</label>
+                                    <input type="text" class="form-control"
+                                           th:field="*{name}"
+                                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"
+                                           placeholder="Enter material name">
+                                    <div class="invalid-feedback"
+                                         th:if="${#fields.hasErrors('name')}"
+                                         th:errors="*{name}"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Category</label>
+                                    <select class="form-select" th:field="*{category}">
+                                        <option value="">Select category...</option>
+                                        <option value="Flooring">Flooring</option>
+                                        <option value="Paint">Paint</option>
+                                        <option value="Furniture">Furniture</option>
+                                        <option value="Lighting">Lighting</option>
+                                        <option value="Fabric">Fabric</option>
+                                        <option value="Wallpaper">Wallpaper</option>
+                                        <option value="Hardware">Hardware</option>
+                                        <option value="Fixtures">Fixtures</option>
+                                        <option value="Decor">Decor</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Supplier</label>
+                                    <input type="text" class="form-control"
+                                           th:field="*{supplier}"
+                                           placeholder="Enter supplier name">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label fw-semibold">Cost ($)</label>
+                                    <input type="number" step="0.01" class="form-control"
+                                           th:field="*{cost}"
+                                           placeholder="0.00">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label fw-semibold">Quantity</label>
+                                    <input type="number" class="form-control"
+                                           th:field="*{quantity}"
+                                           placeholder="0">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label fw-semibold">Unit</label>
+                                    <select class="form-select" th:field="*{unit}">
+                                        <option value="">Select...</option>
+                                        <option value="sq ft">sq ft</option>
+                                        <option value="linear ft">linear ft</option>
+                                        <option value="each">each</option>
+                                        <option value="gallon">gallon</option>
+                                        <option value="yard">yard</option>
+                                        <option value="box">box</option>
+                                        <option value="roll">roll</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Room *</label>
+                                    <select class="form-select" name="roomId">
+                                        <option value="">Select a room...</option>
+                                        <option th:each="room : ${rooms}"
+                                                th:value="${room.id}"
+                                                th:text="${room.name + ' - ' + room.project.name}"
+                                                th:selected="${material.room != null and material.room.id == room.id}"></option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Notes</label>
+                                    <textarea class="form-control" th:field="*{notes}"
+                                              rows="3" placeholder="Enter any additional notes"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 d-flex gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle me-2"></i>Save Material
+                                </button>
+                                <a th:href="@{/materials}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-x-circle me-2"></i>Cancel
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

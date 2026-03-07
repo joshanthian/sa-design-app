@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Materials Report')}"></head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar}"></div>
+        </div>
+        <div class="col-md-10">
+            <div th:replace="~{fragments/layout :: navbar}"></div>
+            <div class="main-content">
+
+                <div class="d-flex align-items-center mb-4">
+                    <a th:href="@{/reports}" class="btn btn-outline-secondary me-3">
+                        <i class="bi bi-arrow-left"></i>
+                    </a>
+                    <h2 class="fw-bold mb-0" style="color: #2c3e50;">
+                        <i class="bi bi-file-earmark-bar-graph me-2"></i>Materials Cost Report
+                    </h2>
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <form th:action="@{/reports/materials}" method="get">
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <label class="form-label fw-semibold">Search by Material Name</label>
+                                    <input type="text" class="form-control"
+                                           name="keyword" th:value="${keyword}"
+                                           placeholder="Search materials...">
+                                </div>
+                                <div class="col-md-4 d-flex align-items-end gap-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-search me-1"></i>Generate
+                                    </button>
+                                    <a th:href="@{/reports/materials}"
+                                       class="btn btn-outline-secondary">
+                                        <i class="bi bi-x-circle me-1"></i>Clear
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h5 class="fw-bold mb-1" th:text="${reportTitle}"></h5>
+                                <small class="text-muted">
+                                    <i class="bi bi-clock me-1"></i>
+                                    Generated:
+                                    <span th:text="${#temporals.format(reportDateTime,
+                                        'MMMM dd, yyyy hh:mm a')}"></span>
+                                </small>
+                            </div>
+                            <span class="badge fs-6" style="background-color: #8e6b3e;">
+                                <span th:text="${totalMaterials}"></span> Materials
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${materials.empty}" class="text-center py-5 text-muted">
+                            <i class="bi bi-box" style="font-size: 3rem;"></i>
+                            <p class="mt-2">No materials found matching your criteria.</p>
+                        </div>
+                        <div th:unless="${materials.empty}" class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                <tr>
+                                    <th>Material Name</th>
+                                    <th>Category</th>
+                                    <th>Supplier</th>
+                                    <th>Unit Cost</th>
+                                    <th>Quantity</th>
+                                    <th>Unit</th>
+                                    <th>Total Cost</th>
+                                    <th>Room</th>
+                                    <th>Project</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="material : ${materials}">
+                                    <td class="fw-semibold" th:text="${material.name}"></td>
+                                    <td th:text="${material.category}"></td>
+                                    <td th:text="${material.supplier}"></td>
+                                    <td th:text="${'$' + material.cost}"></td>
+                                    <td th:text="${material.quantity}"></td>
+                                    <td th:text="${material.unit}"></td>
+                                    <td th:text="${'$' + (material.cost * material.quantity)}"></td>
+                                    <td th:text="${material.room.name}"></td>
+                                    <td th:text="${material.room.project.name}"></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

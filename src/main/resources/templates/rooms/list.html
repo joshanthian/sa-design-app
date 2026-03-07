@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Rooms')}"></head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar}"></div>
+        </div>
+        <div class="col-md-10">
+            <div th:replace="~{fragments/layout :: navbar}"></div>
+            <div class="main-content">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="fw-bold" style="color: #2c3e50;">
+                        <i class="bi bi-house me-2"></i>Rooms
+                    </h2>
+                    <a th:href="@{/rooms/new}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-2"></i>Add New Room
+                    </a>
+                </div>
+
+                <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show">
+                    <i class="bi bi-check-circle me-2"></i>
+                    <span th:text="${successMessage}"></span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <form th:action="@{/rooms}" method="get" class="mb-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control"
+                                       name="keyword" th:value="${keyword}"
+                                       placeholder="Search rooms by name...">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-search me-1"></i>Search
+                                </button>
+                                <a th:href="@{/rooms}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-x-circle me-1"></i>Clear
+                                </a>
+                            </div>
+                        </form>
+
+                        <div th:if="${rooms.empty}" class="text-center py-5 text-muted">
+                            <i class="bi bi-house" style="font-size: 3rem;"></i>
+                            <p class="mt-2">No rooms found. Add your first room!</p>
+                        </div>
+
+                        <div th:unless="${rooms.empty}" class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead>
+                                <tr>
+                                    <th>Room Name</th>
+                                    <th>Type</th>
+                                    <th>Project</th>
+                                    <th>Description</th>
+                                    <th>Materials</th>
+                                    <th>Actions</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="room : ${rooms}">
+                                    <td class="fw-semibold" th:text="${room.name}"></td>
+                                    <td th:text="${room.type}"></td>
+                                    <td th:text="${room.project.name}"></td>
+                                    <td th:text="${room.description}"></td>
+                                    <td>
+                                        <a th:href="@{/materials(roomId=${room.id})}"
+                                           class="badge text-decoration-none"
+                                           style="background-color: #5d7a61;">
+                                            <span th:text="${room.materials != null ? room.materials.size() : 0}"></span> Materials
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a th:href="@{/rooms/edit/{id}(id=${room.id})}"
+                                           class="btn btn-sm btn-outline-primary me-1">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a th:href="@{/rooms/delete/{id}(id=${room.id})}"
+                                           class="btn btn-sm btn-outline-danger"
+                                           onclick="return confirm('Are you sure you want to delete this room?')">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
